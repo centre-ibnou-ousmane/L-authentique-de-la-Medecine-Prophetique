@@ -121,6 +121,18 @@
 <script src="app.js"></script>
 <script>
 <script>
+function reponseRobot(message){
+message = message.toLowerCase();
+if(message.includes("bonjour") || message.includes("salut") || message.includes("salam")) return "Wa alaikoum salam ! Bienvenue à L'Authentique de la Médecine Prophétique. Que voulez-vous ? Hijama, Ruqya, ou conseil ?";
+if(message.includes("hijama") || message.includes("ventouse")) return "La Hijama se fait sur rendez-vous. Voulez-vous prendre un rendez-vous ?";
+if(message.includes("ruqya")) return "La Ruqya se fait selon le Coran et la Sunna. Voulez-vous plus d'infos ou prendre rendez-vous ?";
+if(message.includes("miel") || message.includes("nigelle")) return "Oui, nous avons du miel pur et de l'huile de nigelle. Voulez-vous les prix ?";
+if(message.includes("prix") || message.includes("combien")) return "Les prix dépendent du soin. Envoyez-nous votre besoin, on vous donne le prix exact.";
+if(message.includes("adresse") || message.includes("ou")) return "Nous sommes à Conakry, Guinée. Envoyez-nous un message pour la localisation exacte.";
+if(message.includes("rendez")) return "Pour un rendez-vous, dites-nous : votre nom, le soin voulu (Hijama ou Ruqya), et le jour.";
+if(message.includes("merci")) return "Merci à vous ! Qu'Allah vous accorde la guérison.";
+return "Merci ! Dites-moi : vous voulez Hijama, Ruqya, ou un produit comme miel / nigelle ?";
+}
 document.getElementById('chatForm').addEventListener('submit', function(e){
 e.preventDefault();
 var input = document.getElementById('chatInput');
@@ -132,18 +144,3 @@ box.innerHTML += '<div><b>Robot:</b> '+reponseRobot(msg)+'</div>';
 input.value = '';
 });
 </script>
-function reponseRobot(message){
-message = message.toLowerCase();
-if(message.includes("bonjour") || message.includes("salut") || message.includes("salam")) return "Wa alaikoum salam ! Bienvenue à L'Authentique de la Médecine Prophétique. Que voulez-vous ? Hijama, Ruqya, ou conseil ?";
-if(message.includes("hijama") || message.includes("ventouse")) return "La Hijama (ventouses) se fait sur rendez-vous à l'atelier. Voulez-vous prendre un rendez-vous ?";
-if(message.includes("ruqya") || message.includes("roqya")) return "La Ruqya se fait selon le Coran et la Sunna. Voulez-vous plus d'infos ou prendre rendez-vous ?";
-if(message.includes("miel") || message.includes("nigelle") || message.includes("habba")) return "Oui, nous avons du miel pur et de l'huile de nigelle (Habba Sawda). Voulez-vous les prix ?";
-if(message.includes("prix") || message.includes("tarif") || message.includes("combien")) return "Les prix dépendent du soin. Envoyez-nous votre besoin, on vous donne le prix exact. Ou appelez-nous.";
-if(message.includes("adresse") || message.includes("ou") || message.includes("situé")) return "Nous sommes à Conakry, Guinée. Envoyez-nous un message pour la localisation exacte.";
-if(message.includes("rendez") || message.includes("rendez-vous")) return "Pour un rendez-vous, dites-nous : votre nom, le soin voulu (Hijama ou Ruqya), et le jour.";
-if(message.includes("merci")) return "Merci à vous ! Qu'Allah vous accorde la guérison.";
-return "Merci pour votre message ! Dites-moi : vous voulez Hijama, Ruqya, ou un produit comme miel / nigelle ?";
-}
-</script>
-</script></body>
-</html>
