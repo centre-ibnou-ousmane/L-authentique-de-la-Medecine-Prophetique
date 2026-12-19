@@ -121,6 +121,17 @@
 <script src="app.js"></script>
 <script>
 <script>
+document.getElementById('chatForm').addEventListener('submit', function(e){
+e.preventDefault();
+var input = document.getElementById('chatInput');
+var msg = input.value;
+if(!msg) return;
+var box = document.getElementById('chatMessages');
+box.innerHTML += '<div><b>Vous:</b> '+msg+'</div>';
+box.innerHTML += '<div><b>Robot:</b> '+reponseRobot(msg)+'</div>';
+input.value = '';
+});
+</script>
 function reponseRobot(message){
 message = message.toLowerCase();
 if(message.includes("bonjour") || message.includes("salut") || message.includes("salam")) return "Wa alaikoum salam ! Bienvenue à L'Authentique de la Médecine Prophétique. Que voulez-vous ? Hijama, Ruqya, ou conseil ?";
