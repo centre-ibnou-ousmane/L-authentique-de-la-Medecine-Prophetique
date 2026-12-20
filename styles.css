@@ -80,3 +80,56 @@ footer{text-align:center;background:#023a29;color:#dce9df;padding:35px 20px}foot
   text-align: center;
   cursor: pointer;
 }
+/* Forcer le centrage de la section verte (même si les classes diffèrent) */
+.hero,
+.hero > *,
+.hero-section,
+.hero-section > * {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.hero {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+/* Réduire et centrer le grand titre sur mobile */
+@media (max-width: 720px) {
+  .hero h1,
+  .hero .hero-title,
+  .hero [class*="title"] {
+    font-size: clamp(1.65rem, 7vw, 2.3rem) !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+  }
+
+  .hero p,
+  .hero .titre-arabe,
+  .hero [lang="ar"],
+  .hero [dir="rtl"] {
+    font-size: 1rem !important;
+    line-height: 1.8 !important;
+    text-align: center !important;
+  }
+}
+
+/* Boutons jaunes : même largeur, centrés, étoile sur la même ligne */
+.hero a[class*="btn"],
+.hero button[class*="btn"],
+.hero .btn-jaune,
+.hero .boutons-hero a,
+.hero .boutons-hero button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 340px !important;
+  margin: 12px auto !important;
+  white-space: nowrap !important;
+  font-size: 0.9rem !important;
+  padding: 12px 16px !important;
+}
