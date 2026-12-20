@@ -1,37 +1,412 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Formation en roqya char'iyya et informations sur la médecine prophétique. Dondoli – Khoure Marché, Guinée.">
-  <meta name="theme-color" content="#075b3f">
-  <title>L'Authentique de la Médecine Prophétique</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#075b3f">
+<meta name="description" content="L'Authentique de la Médecine Prophétique : formation en roqya char'iyya et informations sur la médecine prophétique.">
+<title>L'Authentique de la Médecine Prophétique</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#075b3f;
+  --deep:#03432f;
+  --gold:#f4bd18;
+  --cream:#fbf8ee;
+  --ink:#182820;
+  --muted:#64736b;
+}
+
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  font-family:'DM Sans',Arial,sans-serif;
+  color:var(--ink);
+  line-height:1.65;
+}
+a {text-decoration:none;color:inherit}
+button,input,select,textarea {font:inherit}
+
+.site-header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:white;
+  padding:14px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  box-shadow:0 3px 18px #102c1a12;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--green);
+}
+.brand-mark {
+  width:48px;
+  height:48px;
+  border:2px solid var(--gold);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font-size:28px;
+}
+.brand strong,.brand small {display:block;line-height:1.3}
+.brand strong {letter-spacing:.06em}
+.brand small {font-size:11px;color:#9b7410}
+nav {display:flex;gap:19px;font-size:13px;font-weight:700}
+nav a:hover {color:#b78300}
+.menu-toggle {
+  display:none;
+  border:0;
+  border-radius:8px;
+  padding:10px 14px;
+  background:var(--green);
+  color:white;
+  font-size:21px;
+}
+
+.hero {
+  min-height:570px;
+  background:linear-gradient(110deg,#03432f,#08704c);
+  color:white;
+  display:flex;
+  align-items:center;
+  padding:75px 8%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after {
+  content:"";
+  position:absolute;
+  width:450px;
+  height:450px;
+  border:1px solid #f4bd1850;
+  border-radius:50%;
+  right:-100px;
+  top:40px;
+  box-shadow:0 0 0 35px #f4bd1809,0 0 0 75px #f4bd1807;
+}
+.hero-content {max-width:820px;position:relative;z-index:1}
+.eyebrow {color:#c99b10;font-weight:700;letter-spacing:.16em;font-size:12px}
+.hero .eyebrow {font-family:'Amiri';font-size:25px;color:var(--gold);letter-spacing:0}
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  color:var(--gold);
+  font-size:clamp(36px,6vw,68px);
+  line-height:1.1;
+}
+.hero h2 {font-size:clamp(19px,3vw,28px)}
+.hero-copy {font-size:18px;max-width:680px}
+.gold-pill {
+  display:inline-block;
+  background:var(--gold);
+  color:var(--deep);
+  padding:10px 20px;
+  border-radius:30px;
+  font-weight:800;
+}
+.hero-actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  padding:13px 21px;
+  border-radius:8px;
+  font-weight:700;
+  border:0;
+  cursor:pointer;
+}
+.btn-gold {background:var(--gold);color:var(--deep)}
+.btn-green {background:var(--green);color:white}
+.btn-outline {border:1px solid white;color:white}
+.btn:hover {opacity:.88}
+
+.trust-strip {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  background:var(--gold);
+  color:var(--deep);
+  text-align:center;
+  padding:22px 6%;
+}
+.trust-strip strong,.trust-strip span {display:block}
+.trust-strip strong {font-size:20px}
+.trust-strip span {font-size:12px}
+
+.section {padding:75px 7%}
+.section-heading {
+  max-width:760px;
+  margin:0 auto 40px;
+  text-align:center;
+}
+.section-heading h2,.assistant-panel h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--green);
+  font-size:clamp(28px,4vw,42px);
+  line-height:1.2;
+}
+.section-heading>p:last-child {color:var(--muted)}
+.intro-grid,.service-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.feature-card,.service-card {
+  padding:27px;
+  border:1px solid #e7eee8;
+  border-radius:12px;
+  box-shadow:0 12px 35px #143b2010;
+}
+.feature-icon {font-size:30px}
+.feature-card h3,.service-card h3 {color:var(--green)}
+.feature-card p,.service-card p {color:var(--muted);font-size:14px}
+.dark-section {background:var(--deep);color:white}
+.dark-section .section-heading h2 {color:white}
+.dark-section .section-heading>p:last-child {color:#d1e0d7}
+.levels {display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+.level-card {
+  background:white;
+  color:var(--ink);
+  padding:20px 16px;
+  border-radius:10px;
+  border-top:4px solid var(--gold);
+}
+.level-card>span {font-size:11px;color:#987100;font-weight:800}
+.level-card h3 {color:var(--green);font-size:18px}
+.level-card strong,.level-card small {display:block}
+.level-card strong {color:var(--green);font-size:17px}
+.level-card small,.level-card p {color:var(--muted)}
+.level-card p {font-size:13px}
+.level-card.pending {border-top-color:#c7d4cc}
+.text-link {color:#987100;font-weight:700;font-size:13px}
+.note {text-align:center;font-size:12px;color:#d1e0d7;margin-top:25px}
+.service-number {font-size:38px;color:#d7aa20}
+.products {background:var(--cream)}
+.product-chips {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+}
+.product-chips span {
+  padding:11px 18px;
+  border:1px solid #d9c98f;
+  border-radius:30px;
+  color:var(--green);
+  background:white;
+  font-weight:700;
+}
+.safety {
+  max-width:900px;
+  margin:25px auto 0;
+  padding:16px;
+  background:#fff5d8;
+  border-left:4px solid var(--gold);
+  font-size:13px;
+}
+
+.assistant-section {background:#f6f8f5}
+.assistant-panel {
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:center;
+}
+.assistant-panel>div:first-child>p:last-child {color:var(--muted)}
+.chat-demo {
+  background:white;
+  border-radius:14px;
+  box-shadow:0 15px 45px #173b2215;
+  overflow:hidden;
+}
+.chat-title {
+  background:var(--green);
+  color:white;
+  padding:16px;
+  font-weight:700;
+}
+.online-dot {float:right;color:#c9f3d9;font-size:11px}
+.chat-messages {
+  padding:18px;
+  height:310px;
+  overflow-y:auto;
+}
+.bot-message,.user-message {
+  padding:11px 14px;
+  border-radius:12px;
+  max-width:92%;
+  font-size:13px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.bot-message {background:#eef5ef;color:#244331}
+.user-message {background:#fff2c8;margin-left:auto}
+.chat-demo form {
+  display:flex;
+  padding:10px;
+  border-top:1px solid #eee;
+  gap:8px;
+}
+.chat-demo input {
+  flex:1;
+  min-width:0;
+  border:1px solid #dce5dd;
+  border-radius:7px;
+  padding:11px;
+}
+.chat-demo button {
+  background:var(--gold);
+  border:0;
+  border-radius:7px;
+  padding:0 17px;
+  cursor:pointer;
+}
+.chat-demo button:disabled {opacity:.5}
+.chat-demo>small {display:block;padding:0 14px 13px;color:#7a867e;font-size:10px}
+.chat-whatsapp {
+  display:inline-block;
+  margin:5px 0 12px;
+  padding:9px 13px;
+  background:#e4f5e9;
+  color:#075b3f;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:25px;
+  max-width:1000px;
+  margin:auto;
+}
+.contact-info {
+  background:var(--deep);
+  color:white;
+  padding:30px;
+  border-radius:12px;
+}
+.contact-info h3,.contact-form h3 {color:var(--gold)}
+.contact-info p {font-size:14px}
+.phone-list a {display:block;margin:15px 0;font-weight:700;font-size:20px}
+.contact-form {
+  padding:27px;
+  border:1px solid #e3eae4;
+  border-radius:12px;
+  box-shadow:0 12px 35px #143b2010;
+}
+.contact-form label {
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  margin:12px 0;
+}
+.contact-form input,.contact-form select,.contact-form textarea {
+  display:block;
+  width:100%;
+  margin-top:5px;
+  padding:11px;
+  border:1px solid #dce5dd;
+  border-radius:7px;
+  font-size:14px;
+}
+.contact-form button {width:100%;margin:10px 0}
+.contact-form small {font-size:11px;color:var(--muted)}
+
+footer {
+  text-align:center;
+  background:#023a29;
+  color:#dce9df;
+  padding:35px 20px;
+}
+.footer-brand {color:var(--gold);font-weight:800}
+footer small {font-size:11px}
+
+@media(max-width:1000px) {
+  .levels {grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:720px) {
+  .menu-toggle {display:block}
+  nav {
+    display:none;
+    flex-basis:100%;
+    flex-direction:column;
+    padding:12px 0;
+  }
+  nav.open {display:flex}
+  nav a {padding:7px}
+  .hero {padding:60px 23px;min-height:520px}
+  .hero-copy {font-size:16px}
+  .trust-strip {padding:18px 8px}
+  .trust-strip strong {font-size:15px}
+  .trust-strip span {font-size:10px}
+  .section {padding:55px 20px}
+  .intro-grid,.service-grid,.assistant-panel,.contact-grid {grid-template-columns:1fr}
+  .levels {grid-template-columns:1fr 1fr}
+}
+@media(max-width:430px) {
+  .levels,.trust-strip {grid-template-columns:1fr}
+  .trust-strip {gap:12px}
+  .brand strong {font-size:13px}
+  .brand small {font-size:9px}
+}
+</style>
 </head>
+
 <body>
+
 <header class="site-header">
-  <a class="brand" href="#accueil" aria-label="Accueil">
+  <a class="brand" href="#accueil">
     <span class="brand-mark">☪</span>
-    <span><strong>L'AUTHENTIQUE</strong><small>MÉDECINE PROPHÉTIQUE</small></span>
+    <span>
+      <strong>L'AUTHENTIQUE</strong>
+      <small>MÉDECINE PROPHÉTIQUE</small>
+    </span>
   </a>
-  <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+
+  <button class="menu-toggle" id="menuToggle"
+  aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+
   <nav id="mainNav">
-    <a href="#accueil">Accueil</a><a href="#apropos">Présentation</a><a href="#formation">Formation</a>
-    <a href="#accompagnement">Accompagnement</a><a href="#produits">Produits</a><a href="#contact">Contact</a>
+    <a href="#accueil">Accueil</a>
+    <a href="#apropos">Présentation</a>
+    <a href="#formation">Formation</a>
+    <a href="#accompagnement">Accompagnement</a>
+    <a href="#produits">Produits</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <main>
+
 <section class="hero" id="accueil">
   <div class="hero-content">
     <p class="eyebrow">الرُّقْيَةُ الشَّرْعِيَّةُ وَالطِّبُّ النَّبَوِيُّ</p>
-    <h1>L'AUTHENTIQUE DE LA<br><em>MÉDECINE PROPHÉTIQUE</em></h1>
+    <h1>L'AUTHENTIQUE DE LA<br>MÉDECINE PROPHÉTIQUE</h1>
     <h2>Formation en roqya char'iyya et médecine prophétique</h2>
     <div class="gold-pill">✦ FORMATION & ACCOMPAGNEMENT ✦</div>
-    <p class="hero-copy">Apprendre, comprendre et découvrir les enseignements relatifs à la médecine prophétique selon le Coran et la Sunna.</p>
-    <div class="hero-actions"><a class="btn btn-gold" href="#formation">Découvrir la formation</a><a class="btn btn-outline" href="#contact">Nous contacter</a></div>
+    <p class="hero-copy">
+      Apprendre, comprendre et découvrir les enseignements
+      relatifs à la médecine prophétique selon le Coran et la Sunna.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#formation">Découvrir la formation</a>
+      <a class="btn btn-outline" href="#contact">Nous contacter</a>
+    </div>
   </div>
-  <div class="hero-seal" aria-hidden="true"><span>القرآن<br>والسنة</span><b>✦</b></div>
 </section>
 
 <section class="trust-strip">
@@ -40,106 +415,432 @@
   <div><strong>Guinée</strong><span>Dondoli – Khoure Marché</span></div>
 </section>
 
-<section class="section intro" id="apropos">
-  <div class="section-heading"><p class="eyebrow">QUI SOMMES-NOUS ?</p><h2>Apprendre avec sérieux et responsabilité</h2><p>Un espace d'information et de formation consacré à la roqya char'iyya et aux connaissances liées à la médecine prophétique.</p></div>
+<section class="section" id="apropos">
+  <div class="section-heading">
+    <p class="eyebrow">QUI SOMMES-NOUS ?</p>
+    <h2>Apprendre avec sérieux et responsabilité</h2>
+    <p>
+      Un espace d'information et de formation consacré à la
+      roqya char'iyya et aux connaissances liées à la médecine prophétique.
+    </p>
+  </div>
+
   <div class="intro-grid">
-    <article class="feature-card"><span class="feature-icon">📖</span><h3>Transmission</h3><p>Des contenus pédagogiques organisés pour accompagner les apprenants dans leur progression.</p></article>
-    <article class="feature-card"><span class="feature-icon">🌿</span><h3>Information</h3><p>Des informations générales sur les produits traditionnels et leurs précautions d'utilisation.</p></article>
-    <article class="feature-card"><span class="feature-icon">🤝</span><h3>Écoute</h3><p>Une orientation claire vers le service approprié et, lorsque nécessaire, vers un professionnel de santé.</p></article>
+    <article class="feature-card">
+      <span class="feature-icon">📖</span>
+      <h3>Transmission</h3>
+      <p>Des contenus pédagogiques organisés pour accompagner les apprenants.</p>
+    </article>
+    <article class="feature-card">
+      <span class="feature-icon">🌿</span>
+      <h3>Information</h3>
+      <p>Des informations générales sur les produits traditionnels et leurs précautions.</p>
+    </article>
+    <article class="feature-card">
+      <span class="feature-icon">🤝</span>
+      <h3>Écoute</h3>
+      <p>Une orientation claire vers le service approprié et, si nécessaire, vers un professionnel de santé.</p>
+    </article>
   </div>
 </section>
 
 <section class="section dark-section" id="formation">
-  <div class="section-heading"><p class="eyebrow">APPRENDRE & PROGRESSER</p><h2>Notre parcours de formation</h2><p>La formation est organisée en cinq niveaux. Les tarifs des niveaux 3 à 5 restent à confirmer par le centre.</p></div>
-  <div class="levels">
-    <article class="level-card"><span>NIVEAU 01</span><h3>Initiation</h3><strong>500 000 FG</strong><small>Par mois</small><p>Programme et calendrier communiqués lors de l'inscription.</p><a href="#inscription" class="text-link">Demander l'inscription →</a></article>
-    <article class="level-card"><span>NIVEAU 02</span><h3>Approfondissement</h3><strong>1 000 000 FG</strong><small>Par mois</small><p>Programme et calendrier communiqués lors de l'inscription.</p><a href="#inscription" class="text-link">Demander l'inscription →</a></article>
-    <article class="level-card pending"><span>NIVEAU 03</span><h3>Perfectionnement</h3><strong>Tarif à confirmer</strong><small>Par mois</small><p>Montant et programme à confirmer auprès du centre.</p><a href="#contact" class="text-link">Se renseigner →</a></article>
-    <article class="level-card pending"><span>NIVEAU 04</span><h3>Spécialisation</h3><strong>Tarif à confirmer</strong><small>Par mois</small><p>Montant et programme à confirmer auprès du centre.</p><a href="#contact" class="text-link">Se renseigner →</a></article>
-    <article class="level-card pending"><span>NIVEAU 05</span><h3>Approfondissement avancé</h3><strong>Tarif à confirmer</strong><small>Par mois</small><p>Montant et programme à confirmer auprès du centre.</p><a href="#contact" class="text-link">Se renseigner →</a></article>
+  <div class="section-heading">
+    <p class="eyebrow">APPRENDRE & PROGRESSER</p>
+    <h2>Notre parcours de formation</h2>
+    <p>La formation est organisée en cinq niveaux.</p>
   </div>
-  <p class="note">Les niveaux, contenus, conditions d'admission, calendrier et tarifs définitifs doivent être validés par l'administration avant l'ouverture des inscriptions.</p>
+
+  <div class="levels">
+    <article class="level-card">
+      <span>NIVEAU 01</span>
+      <h3>Initiation</h3>
+      <strong>500 000 FG</strong>
+      <small>Par mois</small>
+      <p>Programme et calendrier communiqués lors de l'inscription.</p>
+      <a href="#contact" class="text-link">Demander l'inscription →</a>
+    </article>
+
+    <article class="level-card">
+      <span>NIVEAU 02</span>
+      <h3>Approfondissement</h3>
+      <strong>1 000 000 FG</strong>
+      <small>Par mois</small>
+      <p>Programme et calendrier communiqués lors de l'inscription.</p>
+      <a href="#contact" class="text-link">Demander l'inscription →</a>
+    </article>
+
+    <article class="level-card pending">
+      <span>NIVEAU 03</span>
+      <h3>Perfectionnement</h3>
+      <strong>Tarif à confirmer</strong>
+      <small>Par mois</small>
+      <p>Montant et programme à confirmer.</p>
+      <a href="#contact" class="text-link">Se renseigner →</a>
+    </article>
+
+    <article class="level-card pending">
+      <span>NIVEAU 04</span>
+      <h3>Spécialisation</h3>
+      <strong>Tarif à confirmer</strong>
+      <small>Par mois</small>
+      <p>Montant et programme à confirmer.</p>
+      <a href="#contact" class="text-link">Se renseigner →</a>
+    </article>
+
+    <article class="level-card pending">
+      <span>NIVEAU 05</span>
+      <h3>Approfondissement avancé</h3>
+      <strong>Tarif à confirmer</strong>
+      <small>Par mois</small>
+      <p>Montant et programme à confirmer.</p>
+      <a href="#contact" class="text-link">Se renseigner →</a>
+    </article>
+  </div>
+
+  <p class="note">
+    Les contenus, conditions d'admission, calendrier et tarifs définitifs
+    doivent être validés par l'administration.
+  </p>
 </section>
 
 <section class="section" id="accompagnement">
-  <div class="section-heading"><p class="eyebrow">NOS SERVICES</p><h2>Trois modalités d'accompagnement</h2><p>Chaque demande est examinée avec respect, confidentialité et prudence.</p></div>
+  <div class="section-heading">
+    <p class="eyebrow">NOS SERVICES</p>
+    <h2>Trois modalités d'accompagnement</h2>
+    <p>Chaque demande est examinée avec respect, confidentialité et prudence.</p>
+  </div>
+
   <div class="service-grid">
-    <article class="service-card"><div class="service-number">01</div><h3>Accueil en salle</h3><p>Prise de contact et demande de rendez-vous pour un accompagnement sur place, selon les disponibilités et les conditions du centre.</p><a class="text-link" href="#contact">Demander un rendez-vous →</a></article>
-    <article class="service-card"><div class="service-number">02</div><h3>Accompagnement à distance</h3><p>Échange en ligne pour obtenir des renseignements et une orientation. Aucun résultat de guérison ne peut être garanti.</p><a class="text-link" href="#contact">Demander des informations →</a></article>
-    <article class="service-card"><div class="service-number">03</div><h3>Conseils sur les produits</h3><p>Informations générales sur les produits traditionnels proposés, leur provenance, leurs usages rapportés et leurs précautions.</p><a class="text-link" href="#produits">Découvrir les informations →</a></article>
+    <article class="service-card">
+      <div class="service-number">01</div>
+      <h3>Accueil en salle</h3>
+      <p>Prise de contact et demande de rendez-vous sur place selon les disponibilités.</p>
+      <a href="#contact" class="text-link">Demander un rendez-vous →</a>
+    </article>
+
+    <article class="service-card">
+      <div class="service-number">02</div>
+      <h3>Accompagnement à distance</h3>
+      <p>Échange en ligne pour obtenir des renseignements et une orientation.</p>
+      <a href="#contact" class="text-link">Demander des informations →</a>
+    </article>
+
+    <article class="service-card">
+      <div class="service-number">03</div>
+      <h3>Conseils sur les produits</h3>
+      <p>Informations générales sur les produits traditionnels et leurs précautions.</p>
+      <a href="#produits" class="text-link">Découvrir les informations →</a>
+    </article>
   </div>
 </section>
 
 <section class="section products" id="produits">
-  <div class="section-heading"><p class="eyebrow">INFORMATIONS & PRÉCAUTIONS</p><h2>Produits de médecine prophétique</h2><p>Une rubrique destinée à présenter les produits et à informer les visiteurs. La disponibilité et les prix seront ajoutés après validation.</p></div>
-  <div class="product-chips"><span>Miel</span><span>Graine de nigelle</span><span>Huile d'olive</span><span>Dattes</span><span>Autres produits traditionnels</span></div>
-  <p class="safety">Les informations de ce site sont éducatives et ne constituent pas un diagnostic ni une prescription. Les produits naturels peuvent présenter des risques, des allergies ou des interactions. Demandez conseil à un professionnel de santé, notamment en cas de maladie, de grossesse ou de prise de médicaments.</p>
+  <div class="section-heading">
+    <p class="eyebrow">INFORMATIONS & PRÉCAUTIONS</p>
+    <h2>Produits de médecine prophétique</h2>
+    <p>La disponibilité et les prix seront ajoutés après validation.</p>
+  </div>
+
+  <div class="product-chips">
+    <span>Miel</span>
+    <span>Graine de nigelle</span>
+    <span>Huile d'olive</span>
+    <span>Dattes</span>
+    <span>Autres produits traditionnels</span>
+  </div>
+
+  <p class="safety">
+    Les informations de ce site sont éducatives et ne constituent pas
+    un diagnostic ni une prescription. Les produits naturels peuvent
+    présenter des risques, des allergies ou des interactions.
+    Demandez conseil à un professionnel de santé.
+  </p>
 </section>
 
 <section class="section assistant-section">
   <div class="assistant-panel">
-    <div><p class="eyebrow">ASSISTANT D'INFORMATION</p><h2>Besoin d'un renseignement ?</h2><p>Notre assistant de démonstration peut vous orienter vers les informations du site. Pour une réponse personnalisée, contactez directement le centre.</p></div>
+    <div>
+      <p class="eyebrow">ASSISTANT D'INFORMATION</p>
+      <h2>Besoin d'un renseignement ?</h2>
+      <p>
+        Notre assistant vous oriente vers les informations du site.
+        Pour une réponse personnalisée, vous pouvez transmettre
+        votre question directement à notre équipe WhatsApp.
+      </p>
+      <a class="btn btn-green"
+      href="https://wa.me/224612569389"
+      target="_blank" rel="noopener">
+        Parler à notre équipe
+      </a>
+    </div>
+
     <div class="chat-demo">
-      <div class="chat-title">Assistant du centre <span class="online-dot">● En ligne</span></div>
-      <div class="chat-messages" id="chatMessages"><p class="bot-message">Assalamou alaykoum ! Je peux vous renseigner sur les formations, les services et les contacts. Que souhaitez-vous savoir ?</p></div>
-      <form id="chatForm"><input id="chatInput" aria-label="Votre question" placeholder="Écrivez votre question…" required><button aria-label="Envoyer">➤</button></form>
-      <small>Assistant informatif de démonstration — pas encore connecté à une IA externe.</small>
+      <div class="chat-title">
+        Assistant de L'Authentique
+        <span class="online-dot">● Disponible</span>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <p class="bot-message">
+          Assalamou alaykoum ! Bienvenue.
+          Je peux vous renseigner sur la formation,
+          la roqya, les services et les produits.
+          Comment puis-je vous aider ?
+        </p>
+      </div>
+
+      <form id="chatForm">
+        <input id="chatInput"
+        aria-label="Votre question"
+        placeholder="Écrivez votre question..."
+        required>
+        <button type="submit" aria-label="Envoyer">➤</button>
+      </form>
+
+      <small>
+        Assistant informatif. Pour les questions particulières,
+        contactez directement notre équipe.
+      </small>
     </div>
   </div>
 </section>
 
-<section class="section contact-section" id="contact">
-  <div class="section-heading"><p class="eyebrow">RESTONS EN CONTACT</p><h2>Nous sommes à votre écoute</h2><p>Contactez le centre pour les inscriptions, les renseignements ou les rendez-vous.</p></div>
+<section class="section" id="contact">
+  <div class="section-heading">
+    <p class="eyebrow">RESTONS EN CONTACT</p>
+    <h2>Nous sommes à votre écoute</h2>
+    <p>Contactez-nous pour les inscriptions, les renseignements ou les rendez-vous.</p>
+  </div>
+
   <div class="contact-grid">
     <div class="contact-info">
       <h3>Coordonnées</h3>
-      <p><b>Adresse</b><br>Dondoli – Khoure Marché, Guinée</p>
-      <p><b>Téléphones</b></p>
+
+      <p><b>Adresse</b><br>
+      Dondoli – Khoure Marché, Guinée</p>
+
+      <p><b>WhatsApp et téléphone</b></p>
+
       <div class="phone-list">
-        <a href="tel:+224624694450">+224 624 69 44 50</a>
         <a href="tel:+224612569389">+224 612 56 93 89</a>
-        <a href="tel:+224611062695">+224 611 06 26 95</a>
-        <a href="tel:+224615432374">+224 615 43 23 74</a>
       </div>
-      <a class="btn btn-gold whatsapp" href="https://wa.me/224624694450" target="_blank" rel="noopener">Contacter sur WhatsApp</a>
+
+      <a class="btn btn-gold"
+      href="https://wa.me/224612569389"
+      target="_blank" rel="noopener">
+        Contacter sur WhatsApp
+      </a>
     </div>
+
     <form class="contact-form" id="enrollForm">
       <h3>Demande d'information / inscription</h3>
-      <label>Nom complet<input name="name" required placeholder="Votre nom"></label>
-      <label>Téléphone<input name="phone" required placeholder="Votre numéro"></label>
-      <label>Votre demande<select name="request"><option>Renseignement général</option><option>Inscription à la formation</option><option>Rendez-vous en salle</option><option>Accompagnement à distance</option><option>Informations sur les produits</option></select></label>
-      <label>Niveau souhaité<select name="level"><option>Je souhaite être conseillé</option><option>Niveau 1</option><option>Niveau 2</option><option>Niveau 3</option><option>Niveau 4</option><option>Niveau 5</option></select></label>
-      <label>Message<textarea name="message" rows="3" placeholder="Précisez votre demande (facultatif)"></textarea></label>
-      <button class="btn btn-green" type="submit">Préparer ma demande WhatsApp</button>
-      <small>Le formulaire ouvre WhatsApp avec votre message. Il ne stocke pas vos données sur ce site.</small>
+
+      <label>Nom complet
+        <input name="name" required placeholder="Votre nom">
+      </label>
+
+      <label>Téléphone
+        <input name="phone" required placeholder="Votre numéro">
+      </label>
+
+      <label>Votre demande
+        <select name="request">
+          <option>Renseignement général</option>
+          <option>Inscription à la formation</option>
+          <option>Rendez-vous en salle</option>
+          <option>Accompagnement à distance</option>
+          <option>Informations sur les produits</option>
+        </select>
+      </label>
+
+      <label>Niveau souhaité
+        <select name="level">
+          <option>Je souhaite être conseillé</option>
+          <option>Niveau 1</option>
+          <option>Niveau 2</option>
+          <option>Niveau 3</option>
+          <option>Niveau 4</option>
+          <option>Niveau 5</option>
+        </select>
+      </label>
+
+      <label>Message
+        <textarea name="message" rows="3"
+        placeholder="Précisez votre demande"></textarea>
+      </label>
+
+      <button class="btn btn-green" type="submit">
+        Préparer ma demande WhatsApp
+      </button>
+
+      <small>
+        Votre message sera préparé dans WhatsApp.
+        Vous devrez confirmer son envoi.
+      </small>
     </form>
   </div>
 </section>
+
 </main>
 
-<footer><div class="footer-brand">L'AUTHENTIQUE DE LA MÉDECINE PROPHÉTIQUE</div><p>Formation • Information • Accompagnement</p><p>Dondoli – Khoure Marché, Guinée</p><small>© <span id="year"></span> — Tous droits réservés. Informations éducatives, sans remplacement d'un avis médical.</small></footer>
-<script src="app.js"></script>
+<footer>
+  <div class="footer-brand">L'AUTHENTIQUE DE LA MÉDECINE PROPHÉTIQUE</div>
+  <p>Formation • Information • Accompagnement</p>
+  <p>Dondoli – Khoure Marché, Guinée</p>
+  <p>WhatsApp : +224 612 56 93 89</p>
+  <small>
+    © <span id="year"></span> — Tous droits réservés.
+    Informations éducatives.
+  </small>
+</footer>
+
 <script>
-function reponseRobot(message){
-message = message.toLowerCase();
-if(message.includes("bonjour") || message.includes("salut") || message.includes("salam")) return "Wa alaikoum salam ! Bienvenue à L'Authentique de la Médecine Prophétique. Que voulez-vous ? Hijama, Ruqya, ou conseil ?";
-if(message.includes("hijama") || message.includes("ventouse")) return "La Hijama se fait sur rendez-vous. Voulez-vous prendre un rendez-vous ?";
-if(message.includes("ruqya")) return "La Ruqya se fait selon le Coran et la Sunna. Voulez-vous plus d'infos ou prendre rendez-vous ?";
-if(message.includes("miel") || message.includes("nigelle")) return "Oui, nous avons du miel pur et de l'huile de nigelle. Voulez-vous les prix ?";
-if(message.includes("prix") || message.includes("combien")) return "Les prix dépendent du soin. Envoyez-nous votre besoin, on vous donne le prix exact.";
-if(message.includes("adresse") || message.includes("ou")) return "Nous sommes à Conakry, Guinée. Envoyez-nous un message pour la localisation exacte.";
-if(message.includes("rendez")) return "Pour un rendez-vous, dites-nous : votre nom, le soin voulu (Hijama ou Ruqya), et le jour.";
-if(message.includes("merci")) return "Merci à vous ! Qu'Allah vous accorde la guérison.";
-return "Merci ! Dites-moi : vous voulez Hijama, Ruqya, ou un produit comme miel / nigelle ?";
+// NUMÉRO UNIQUE
+const WHATSAPP = "224612569389";
+
+// MENU
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", () => {
+  const opened = mainNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(opened));
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+// ANNÉE
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// WHATSAPP
+function ouvrirWhatsApp(message) {
+  const url = "https://wa.me/" + WHATSAPP +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank", "noopener,noreferrer");
 }
-document.getElementById('chatForm').addEventListener('submit', function(e){
-e.preventDefault();
-var input = document.getElementById('chatInput');
-var msg = input.value;
-if(!msg) return;
-var box = document.getElementById('chatMessages');
-box.innerHTML += '<div><b>Vous:</b> '+msg+'</div>';
-box.innerHTML += '<div><b>Robot:</b> '+reponseRobot(msg)+'</div>';
-input.value = '';
+
+// ROBOT INFORMATIF
+function reponseRobot(question) {
+  const q = question.toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+  if (/bonjour|salut|salam|assalam/.test(q)) {
+    return "Wa alaykoum salam wa rahmatoullah ! Bienvenue à L'Authentique de la Médecine Prophétique. Que souhaitez-vous savoir ?";
+  }
+
+  if (/formation|cours|apprendre|inscription|niveau/.test(q)) {
+    return "Notre formation comporte cinq niveaux. Le niveau 1 coûte 500 000 FG par mois et le niveau 2 coûte 1 000 000 FG par mois. Les tarifs des niveaux 3, 4 et 5 sont à confirmer. Voulez-vous recevoir davantage de renseignements ?";
+  }
+
+  if (/prix|tarif|combien|cout/.test(q)) {
+    return "Les tarifs connus sont : niveau 1 : 500 000 FG/mois ; niveau 2 : 1 000 000 FG/mois. Les autres tarifs sont à confirmer auprès de notre équipe.";
+  }
+
+  if (/roqya|ruqya|coran|sunna/.test(q)) {
+    return "La roqya char'iyya est fondée sur les récitations et invocations conformes au Coran et à la Sunna. Notre site propose des informations et une formation sur ce sujet.";
+  }
+
+  if (/hijama|ventouse/.test(q)) {
+    return "Pour connaître les disponibilités, les conditions et les informations relatives à la hijama, contactez directement notre équipe.";
+  }
+
+  if (/miel|nigelle|olive|dattes|produit/.test(q)) {
+    return "Notre rubrique présente le miel, la graine de nigelle, l'huile d'olive et les dattes. Pour vérifier les disponibilités et les prix, contactez notre équipe.";
+  }
+
+  if (/adresse|lieu|ou se trouve/.test(q)) {
+    return "Notre adresse indiquée est Dondoli – Khoure Marché, Guinée. Contactez-nous pour obtenir davantage de précisions.";
+  }
+
+  if (/contact|telephone|numero|whatsapp/.test(q)) {
+    return "Notre numéro unique est le +224 612 56 93 89. Vous pouvez nous contacter sur WhatsApp.";
+  }
+
+  if (/rendez|rdv/.test(q)) {
+    return "Pour demander un rendez-vous, indiquez votre nom, votre numéro de téléphone et le motif de votre demande sur WhatsApp.";
+  }
+
+  if (/merci|barakallah|jazak/.test(q)) {
+    return "Avec plaisir ! Qu'Allah vous accorde le bien et vous facilite.";
+  }
+
+  if (/malade|douleur|medicament|grossesse|guerir|guerison/.test(q)) {
+    return "Je peux vous donner des informations générales, mais je ne peux pas établir de diagnostic ni prescrire un traitement. Pour un problème de santé, consultez un professionnel de santé.";
+  }
+
+  return "Merci pour votre question. Je ne dispose pas encore d'une réponse précise à ce sujet. Vous pouvez transmettre votre question directement à notre équipe sur WhatsApp.";
+}
+
+// AFFICHAGE DES MESSAGES
+function afficherMessage(texte, classe) {
+  const p = document.createElement("p");
+  p.className = classe;
+  p.textContent = texte;
+  chatMessages.appendChild(p);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// ROBOT
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const chatMessages = document.getElementById("chatMessages");
+
+chatForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const question = chatInput.value.trim();
+  if (!question) return;
+
+  afficherMessage(question, "user-message");
+
+  const reponse = reponseRobot(question);
+  afficherMessage(reponse, "bot-message");
+
+  const lien = document.createElement("a");
+  lien.className = "chat-whatsapp";
+  lien.href = "https://wa.me/" + WHATSAPP +
+    "?text=" + encodeURIComponent(
+      "Assalamou alaykoum. Ma question concernant L'Authentique de la Médecine Prophétique :\n\n" +
+      question
+    );
+  lien.target = "_blank";
+  lien.rel = "noopener noreferrer";
+  lien.textContent = "Transmettre ma question sur WhatsApp";
+
+  chatMessages.appendChild(lien);
+  chatInput.value = "";
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+});
+
+// FORMULAIRE D'INSCRIPTION
+document.getElementById("enrollForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const data = new FormData(event.currentTarget);
+
+  const message = [
+    "Assalamou alaykoum.",
+    "Je souhaite contacter L'Authentique de la Médecine Prophétique.",
+    "",
+    "Nom : " + data.get("name"),
+    "Téléphone : " + data.get("phone"),
+    "Demande : " + data.get("request"),
+    "Niveau : " + data.get("level"),
+    "Message : " + (data.get("message") || "Non précisé")
+  ].join("\n");
+
+  ouvrirWhatsApp(message);
 });
 </script>
+
+</body>
+</html>
